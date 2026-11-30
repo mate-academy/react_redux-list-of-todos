@@ -1,7 +1,6 @@
-import { useEffect, useState } from 'react';
 import 'bulma/css/bulma.css';
 import '@fortawesome/fontawesome-free/css/all.css';
-
+import { useEffect, useState } from 'react';
 import { getTodos } from './api';
 import { useAppDispatch, useAppSelector } from './app/hooks';
 import { Loader, TodoFilter, TodoList, TodoModal } from './components';
@@ -10,9 +9,8 @@ import { setTodos } from './features/todos';
 export const App = () => {
   const dispatch = useAppDispatch();
   const currentTodo = useAppSelector(state => state.currentTodo);
-  const [loadStatus, setLoadStatus] = useState<'loading' | 'ready' | 'error'>(
-    'loading',
-  );
+  const [isLoading, setIsLoading] = useState(true);
+  const [hasError, setHasError] = useState(false);
 
   useEffect(() => {
     let ignore = false;
@@ -21,12 +19,16 @@ export const App = () => {
       .then(todos => {
         if (!ignore) {
           dispatch(setTodos(todos));
-          setLoadStatus('ready');
         }
       })
       .catch(() => {
         if (!ignore) {
-          setLoadStatus('error');
+          setHasError(true);
+        }
+      })
+      .finally(() => {
+        if (!ignore) {
+          setIsLoading(false);
         }
       });
 
@@ -47,13 +49,13 @@ export const App = () => {
             </div>
 
             <div className="block">
-              {loadStatus === 'loading' && <Loader />}
-              {loadStatus === 'ready' && <TodoList />}
-              {loadStatus === 'error' && (
+              {isLoading && <Loader />}
+              {hasError && (
                 <p className="notification is-danger" role="alert">
-                  Unable to load todos.
+                  Could not load todos.
                 </p>
               )}
+              {!isLoading && !hasError && <TodoList />}
             </div>
           </div>
         </div>

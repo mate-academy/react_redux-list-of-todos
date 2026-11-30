@@ -1,11 +1,12 @@
 import React from 'react';
+import classNames from 'classnames';
 import { useAppDispatch, useAppSelector } from '../../app/hooks';
 import { setCurrentTodo } from '../../features/currentTodo';
 
 export const TodoList: React.FC = () => {
   const todos = useAppSelector(state => state.todos);
   const { query, status } = useAppSelector(state => state.filter);
-  const selectedId = useAppSelector(state => state.currentTodo?.id);
+  const currentTodo = useAppSelector(state => state.currentTodo);
   const dispatch = useAppDispatch();
   const normalizedQuery = query.toLocaleLowerCase();
 
@@ -18,7 +19,7 @@ export const TodoList: React.FC = () => {
     );
   });
 
-  if (!visibleTodos.length) {
+  if (visibleTodos.length === 0) {
     return (
       <p className="notification is-warning">
         There are no todos matching current filter criteria
@@ -45,13 +46,15 @@ export const TodoList: React.FC = () => {
 
       <tbody>
         {visibleTodos.map(todo => {
-          const isSelected = todo.id === selectedId;
+          const isSelected = currentTodo?.id === todo.id;
 
           return (
             <tr
               key={todo.id}
               data-cy="todo"
-              className={isSelected ? 'has-background-info-light' : undefined}
+              className={classNames({
+                'has-background-info-light': isSelected,
+              })}
             >
               <td className="is-vcentered">{todo.id}</td>
 
@@ -65,9 +68,10 @@ export const TodoList: React.FC = () => {
 
               <td className="is-vcentered is-expanded">
                 <p
-                  className={
-                    todo.completed ? 'has-text-success' : 'has-text-danger'
-                  }
+                  className={classNames({
+                    'has-text-success': todo.completed,
+                    'has-text-danger': !todo.completed,
+                  })}
                 >
                   {todo.title}
                 </p>

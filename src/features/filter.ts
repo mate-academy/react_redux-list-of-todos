@@ -1,12 +1,7 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { Status } from '../types/Status';
 
-interface FilterState {
-  query: string;
-  status: Status;
-}
-
-const initialState: FilterState = {
+const initialState: { query: string; status: Status } = {
   query: '',
   status: 'all',
 };

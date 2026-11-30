@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { getUser } from '../../api';
 import { useAppDispatch } from '../../app/hooks';
 import { setCurrentTodo } from '../../features/currentTodo';
@@ -6,11 +6,11 @@ import { Todo } from '../../types/Todo';
 import { User } from '../../types/User';
 import { Loader } from '../Loader';
 
-interface Props {
+type Props = {
   todo: Todo;
-}
+};
 
-export const TodoModal = ({ todo }: Props) => {
+export const TodoModal: React.FC<Props> = ({ todo }) => {
   const dispatch = useAppDispatch();
   const [user, setUser] = useState<User | null>(null);
   const [hasError, setHasError] = useState(false);
@@ -39,9 +39,9 @@ export const TodoModal = ({ todo }: Props) => {
     <div className="modal is-active" data-cy="modal">
       <div className="modal-background" />
 
-      {!user && !hasError ? (
-        <Loader />
-      ) : (
+      {!user && !hasError && <Loader />}
+
+      {(user || hasError) && (
         <div className="modal-card">
           <header className="modal-card-head">
             <div
@@ -77,7 +77,11 @@ export const TodoModal = ({ todo }: Props) => {
               </p>
             )}
 
-            {hasError && <p role="alert">Unable to load user details.</p>}
+            {hasError && (
+              <p className="notification is-danger" role="alert">
+                Could not load user details.
+              </p>
+            )}
           </div>
         </div>
       )}
