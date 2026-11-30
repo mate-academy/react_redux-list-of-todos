@@ -10,7 +10,7 @@ type Props = {
   todo: Todo;
 };
 
-export const TodoModal: React.FC<Props> = ({ todo }) => {
+const TodoModalContent: React.FC<Props> = ({ todo }) => {
   const dispatch = useAppDispatch();
   const [user, setUser] = useState<User | null>(null);
   const [hasError, setHasError] = useState(false);
@@ -88,3 +88,7 @@ export const TodoModal: React.FC<Props> = ({ todo }) => {
     </div>
   );
 };
+
+export const TodoModal: React.FC<Props> = ({ todo }) => (
+  <TodoModalContent key={`${todo.id}:${todo.userId}`} todo={todo} />
+);

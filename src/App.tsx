@@ -61,7 +61,7 @@ export const App = () => {
         </div>
       </div>
 
-      {currentTodo && <TodoModal key={currentTodo.id} todo={currentTodo} />}
+      {currentTodo && <TodoModal todo={currentTodo} />}
     </>
   );
 };
