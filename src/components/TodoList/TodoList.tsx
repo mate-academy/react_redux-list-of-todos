@@ -10,20 +10,26 @@ export const TodoList: React.FC = () => {
   const dispatch = useAppDispatch();
   const query = useAppSelector(state => state.filter.query);
 
-  const visibleTodos = [...todos]
-    .filter(todo => {
-      const matchesQuery = todo.title
-        .toLowerCase()
-        .includes(query.trim().toLowerCase());
 
-      const matchesStatus =
-        status === 'all' ||
-        (status === 'active' && !todo.completed) ||
-        (status === 'completed' && todo.completed);
+const visibleTodos = [...todos].filter(todo => {
+  const matchesQuery = todo.title
+    .toLowerCase()
+    .includes(query.trim().toLowerCase());
 
-      return matchesQuery && matchesStatus;
-    })
-    .sort((a, b) => Number(a.completed) - Number(b.completed));
+  const matchesStatus =
+    status === 'all' ||
+    (status === 'active' && !todo.completed) ||
+    (status === 'completed' && todo.completed);
+
+  return matchesQuery && matchesStatus;
+});
+
+if (status !== 'all') {
+  visibleTodos.sort(
+    (a, b) => Number(a.completed) - Number(b.completed),
+  );
+}
+
 
   return (
     <>
@@ -50,13 +56,15 @@ export const TodoList: React.FC = () => {
         </thead>
 
         <tbody>
-          {visibleTodos.map((todo, index) => (
+          {visibleTodos.map((todo) => (
             <tr data-cy="todo" key={todo.id}>
-              <td className="is-vcentered">{index + 1}</td>
+              <td className="is-vcentered">{todo.id}</td>
 
               <td className="is-vcentered">
                 {todo.completed && (
-                  <span className="icon has-text-success">
+                  <span
+                  data-cy="iconCompleted"
+                  className="icon has-text-success">
                     <i className="fas fa-check" />
                   </span>
                 )}
