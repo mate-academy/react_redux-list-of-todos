@@ -1,6 +1,15 @@
-import { combineSlices, configureStore } from '@reduxjs/toolkit';
+import { combineReducers, configureStore } from '@reduxjs/toolkit';
+import { todosSlice } from '../features/todos';
+import { filterSlice } from '../features/filter';
+import { currentTodoSlice } from '../features/currentTodo';
+import { userSlice } from '../features/users';
 
-const rootReducer = combineSlices();
+const rootReducer = combineReducers({
+  todos: todosSlice.reducer,
+  filter: filterSlice.reducer,
+  currentTodo: currentTodoSlice.reducer,
+  user: userSlice.reducer,
+});
 
 export const store = configureStore({
   reducer: rootReducer,
