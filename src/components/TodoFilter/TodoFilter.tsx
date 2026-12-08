@@ -1,11 +1,10 @@
 import React from 'react';
-import { useDispatch } from 'react-redux';
 import { setQuery, setStatus } from '../../features/filter';
-import { useAppSelector } from '../../app/hooks';
+import { useAppDispatch, useAppSelector } from '../../app/hooks';
 import { Status } from '../../types/Status';
 
 export const TodoFilter: React.FC = () => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const { status, query } = useAppSelector(state => state.filter);
 
   const handleSelect = (event: React.ChangeEvent<HTMLSelectElement>) => {

@@ -1,15 +1,14 @@
 /* eslint-disable */
 import React from 'react';
-import { useDispatch } from 'react-redux';
 
-import { useAppSelector } from '../../app/hooks';
+import { useAppDispatch, useAppSelector } from '../../app/hooks';
 
 import { clearCurrentTodo, setCurrentTodo } from '../../features/currentTodo';
 
 import { Todo } from '../../types/Todo';
 
 export const TodoList: React.FC = () => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const todos = useAppSelector(state => state.todos);
   const { query, status } = useAppSelector(state => state.filter);
   const currentTodo = useAppSelector(state => state.currentTodo);

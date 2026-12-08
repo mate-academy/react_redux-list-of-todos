@@ -1,13 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { Loader } from '../Loader';
-import { useDispatch } from 'react-redux';
 import { currentTodoSlice } from '../../features/currentTodo';
-import { useAppSelector } from '../../app/hooks';
+import { useAppDispatch, useAppSelector } from '../../app/hooks';
 import { getUser } from '../../api';
 import { User } from '../../types/User';
 
 export const TodoModal: React.FC = () => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const { clearCurrentTodo } = currentTodoSlice.actions;
   const currentTodo = useAppSelector(state => state.currentTodo);
 
