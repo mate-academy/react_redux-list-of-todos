@@ -15,7 +15,7 @@ export const App = () => {
     getTodos()
       .then(todos => dispatch(setTodos(todos)))
       .finally(() => setLoading(false));
-  }, [dispatch])
+  }, [dispatch]);
 
   return (
     <>
@@ -28,14 +28,12 @@ export const App = () => {
               <TodoFilter />
             </div>
 
-            <div className="block">
-              {loading ? <Loader /> : <TodoList />}
-            </div>
+            <div className="block">{loading ? <Loader /> : <TodoList />}</div>
           </div>
         </div>
       </div>
 
       {currentTodo && <TodoModal />}
     </>
-  )
+  );
 };

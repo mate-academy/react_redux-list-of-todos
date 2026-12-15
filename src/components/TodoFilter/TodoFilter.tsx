@@ -17,7 +17,9 @@ export const TodoFilter: React.FC = () => {
           <select
             data-cy="statusSelect"
             value={status}
-            onChange={event => dispatch(setStatus(event.target.value as Status))}
+            onChange={event =>
+              dispatch(setStatus(event.target.value as Status))
+            }
           >
             <option value="all">All</option>
             <option value="active">Active</option>
@@ -45,11 +47,10 @@ export const TodoFilter: React.FC = () => {
               data-cy="clearSearchButton"
               type="button"
               className="delete"
-              onClick={()=> dispatch(setQuery(''))}
+              onClick={() => dispatch(setQuery(''))}
             />
           </span>
         )}
-
       </p>
     </form>
   );
