@@ -15,12 +15,30 @@ export const TodoModal: React.FC<Props> = ({ selectedTodo }) => {
   const [user, setUser] = useState<User>();
 
   useEffect(() => {
+    let isCurrent = true;
+
+    setIsLoading(true);
+
     getUser(selectedTodo.userId)
-      .then(setUser)
-      .catch(() => {
-        setUser(undefined);
+      .then(result => {
+        if (isCurrent) {
+          setUser(result);
+        }
       })
-      .finally(() => setIsLoading(false));
+      .catch(() => {
+        if (isCurrent) {
+          setUser(undefined);
+        }
+      })
+      .finally(() => {
+        if (isCurrent) {
+          setIsLoading(false);
+        }
+      });
+
+    return () => {
+      isCurrent = false;
+    };
   }, [selectedTodo.userId]);
 
   return (
