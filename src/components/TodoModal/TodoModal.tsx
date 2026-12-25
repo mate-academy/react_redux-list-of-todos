@@ -1,18 +1,16 @@
 import React, { useEffect, useState } from 'react';
 import { Loader } from '../Loader';
-import { Todo } from '../../types/Todo';
 import { User } from '../../types/User';
 import { getUser } from '../../api';
+import { useAppDispatch } from '../../app/hooks';
+import { removeCurrentTodo } from '../../features/currentTodo';
+import { Todo } from '../../types/Todo';
 
-type Props = {
-  selectedTodo: Todo;
-  setSelectedTodo: (value: Todo | undefined) => void;
-};
+type Props = { selectedTodo: Todo };
 
-export const TodoModal: React.FC<Props> = ({
-  selectedTodo,
-  setSelectedTodo,
-}) => {
+export const TodoModal: React.FC<Props> = ({ selectedTodo }) => {
+  const dispatch = useAppDispatch();
+
   const [isLoading, setIsLoading] = useState(true);
   const [user, setUser] = useState<User>();
 
@@ -23,7 +21,7 @@ export const TodoModal: React.FC<Props> = ({
         setUser(undefined);
       })
       .finally(() => setIsLoading(false));
-  }, []);
+  }, [selectedTodo.userId]);
 
   return (
     <div className="modal is-active" data-cy="modal">
@@ -47,7 +45,7 @@ export const TodoModal: React.FC<Props> = ({
               className="delete"
               data-cy="modal-close"
               onClick={() => {
-                setSelectedTodo(undefined);
+                dispatch(removeCurrentTodo());
               }}
             />
           </header>

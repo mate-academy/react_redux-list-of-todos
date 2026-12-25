@@ -1,29 +1,28 @@
+import { useAppDispatch, useAppSelector } from '../../app/hooks';
+import { setQuery, setStatus } from '../../features/filter';
 import { Status } from '../../types/Status';
 
-type Props = {
-  setFilterValue: (value: Status) => void;
-  setSearchValue: (value: string) => void;
-  searchValue: string;
-};
+export const TodoFilter: React.FC = () => {
+  const filter = useAppSelector(state => state.filter);
+  const dispatch = useAppDispatch();
 
-export const TodoFilter: React.FC<Props> = ({
-  setFilterValue,
-  setSearchValue,
-  searchValue,
-}) => {
   const handleSelectChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
-    setFilterValue(event.target.value as Status);
+    dispatch(setStatus(event.target.value as Status));
   };
 
   const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    setSearchValue(event.target.value);
+    dispatch(setQuery(event.target.value));
   };
 
   return (
     <form className="field has-addons">
       <p className="control">
         <span className="select">
-          <select data-cy="statusSelect" onChange={handleSelectChange}>
+          <select
+            data-cy="statusSelect"
+            value={filter.status}
+            onChange={handleSelectChange}
+          >
             <option value={Status.All}>All</option>
             <option value={Status.Active}>Active</option>
             <option value={Status.Completed}>Completed</option>
@@ -38,19 +37,19 @@ export const TodoFilter: React.FC<Props> = ({
           className="input"
           placeholder="Search..."
           onChange={handleSearchChange}
-          value={searchValue}
+          value={filter.query}
         />
         <span className="icon is-left">
           <i className="fas fa-magnifying-glass" />
         </span>
 
         <span className="icon is-right" style={{ pointerEvents: 'all' }}>
-          {searchValue && (
+          {filter.query && (
             <button
               data-cy="clearSearchButton"
               type="button"
               className="delete"
-              onClick={() => setSearchValue('')}
+              onClick={() => dispatch(setQuery(''))}
             />
           )}
         </span>

@@ -8,40 +8,41 @@ import { TodoFilter } from './components/TodoFilter';
 import { TodoModal } from './components/TodoModal';
 import { Loader } from './components/Loader';
 import { getTodos } from './api';
-import { Todo } from './types/Todo';
 import { Status } from './types/Status';
+import { useAppDispatch, useAppSelector } from './app/hooks';
+import { setTodos } from './features/todos';
 
 export const App: React.FC = () => {
-  const [todoList, setTodoList] = useState<Todo[]>();
+  const todoList = useAppSelector(state => state.todos);
+  const dispatch = useAppDispatch();
+
   const [isLoading, setIsLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState('');
-  const [filterValue, setFilterValue] = useState(Status.All);
-  const [searchValue, setSearchValue] = useState('');
-  const [selectedTodo, setSelectedTodo] = useState<Todo | undefined>();
+
+  const filter = useAppSelector(state => state.filter);
+  const selectedTodo = useAppSelector(state => state.currentTodo);
 
   useEffect(() => {
     getTodos()
-      .then(setTodoList)
+      .then(todos => dispatch(setTodos(todos)))
       .catch(() => setErrorMessage('Unable to load todos'))
       .finally(() => setIsLoading(false));
-  }, []);
+  }, [dispatch]);
 
-  const visibleTodos =
-    todoList &&
-    todoList
-      .filter(todo => {
-        switch (filterValue) {
-          case Status.Active:
-            return !todo.completed;
-          case Status.Completed:
-            return todo.completed;
-          default:
-            return todo;
-        }
-      })
-      .filter(todo =>
-        todo.title.toLowerCase().includes(searchValue.toLowerCase()),
-      );
+  const visibleTodos = todoList
+    .filter(todo => {
+      switch (filter.status) {
+        case Status.Active:
+          return !todo.completed;
+        case Status.Completed:
+          return todo.completed;
+        default:
+          return todo;
+      }
+    })
+    .filter(todo =>
+      todo.title.toLowerCase().includes(filter.query.toLowerCase()),
+    );
 
   return (
     <>
@@ -51,21 +52,13 @@ export const App: React.FC = () => {
             <h1 className="title">Todos:</h1>
 
             <div className="block">
-              <TodoFilter
-                setFilterValue={setFilterValue}
-                setSearchValue={setSearchValue}
-                searchValue={searchValue}
-              />
+              <TodoFilter />
             </div>
 
             <div className="block">
               {isLoading && <Loader />}
-              {visibleTodos && (
-                <TodoList
-                  visibleTodos={visibleTodos}
-                  setSelectedTodo={setSelectedTodo}
-                  selectedTodo={selectedTodo}
-                />
+              {!isLoading && !errorMessage && (
+                <TodoList visibleTodos={visibleTodos} />
               )}
               {errorMessage && (
                 <p className="has-text-danger">{errorMessage}</p>
@@ -75,12 +68,7 @@ export const App: React.FC = () => {
         </div>
       </div>
 
-      {selectedTodo && (
-        <TodoModal
-          selectedTodo={selectedTodo}
-          setSelectedTodo={setSelectedTodo}
-        />
-      )}
+      {selectedTodo && <TodoModal selectedTodo={selectedTodo} />}
     </>
   );
 };
