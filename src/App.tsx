@@ -1,18 +1,23 @@
 import 'bulma/css/bulma.css';
 import '@fortawesome/fontawesome-free/css/all.css';
 import { Loader, TodoFilter, TodoList, TodoModal } from './components';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useAppDispatch } from './app/hooks';
 import { getTodos } from './api';
 import { setTodos } from './features/todos';
 
 export const App = () => {
   const dispatch = useAppDispatch();
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    getTodos().then(todos => {
-      dispatch(setTodos(todos));
-    });
+    getTodos()
+      .then(todos => {
+        dispatch(setTodos(todos));
+      })
+      .finally(() => {
+        setIsLoading(false);
+      });
   }, [dispatch]);
 
   return (
@@ -26,10 +31,7 @@ export const App = () => {
               <TodoFilter />
             </div>
 
-            <div className="block">
-              <Loader />
-              <TodoList />
-            </div>
+            <div className="block">{isLoading ? <Loader /> : <TodoList />}</div>
           </div>
         </div>
       </div>
