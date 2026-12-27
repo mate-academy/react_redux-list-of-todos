@@ -1,4 +1,3 @@
-// src/components/TodoModal/TodoModal.tsx
 import React, { useEffect, useState } from 'react';
 import { Loader } from '../Loader';
 import { useAppDispatch, useAppSelector } from '../../app/store';
@@ -52,49 +51,49 @@ export const TodoModal: React.FC = () => {
     <div className="modal is-active" data-cy="modal">
       <div className="modal-background" onClick={handleClose} />
 
-      {!isLoaded ? (
-        <Loader />
-      ) : (
-        <div className="modal-card">
-          <header className="modal-card-head">
-            <div
-              className="modal-card-title has-text-weight-medium"
-              data-cy="modal-header"
-            >
-              {`Todo #${todo.id}`}
-            </div>
+      <div className="modal-card">
+        <header className="modal-card-head">
+          <div
+            className="modal-card-title has-text-weight-medium"
+            data-cy="modal-header"
+          >
+            {`Todo #${todo.id}`}
+          </div>
 
-            {/* eslint-disable-next-line jsx-a11y/control-has-associated-label */}
-            <button
-              type="button"
-              className="delete"
-              data-cy="modal-close"
-              onClick={handleClose}
-            />
-          </header>
+          {/* eslint-disable-next-line jsx-a11y/control-has-associated-label */}
+          <button
+            type="button"
+            className="delete"
+            data-cy="modal-close"
+            onClick={handleClose}
+          />
+        </header>
 
-          <div className="modal-card-body">
-            <p className="block" data-cy="modal-title">
-              {todo.title}
-            </p>
+        <div className="modal-card-body">
+          <p className="block" data-cy="modal-title">
+            {todo.title}
+          </p>
 
-            <p className="block" data-cy="modal-user">
-              {todo.completed ? (
-                <strong className="has-text-success">Done</strong>
-              ) : (
-                <strong className="has-text-danger">Planned</strong>
-              )}
+          <p className="block" data-cy="modal-user">
+            {todo.completed ? (
+              <strong className="has-text-success">Done</strong>
+            ) : (
+              <strong className="has-text-danger">Planned</strong>
+            )}
 
-              {user && (
+            {!isLoaded ? (
+              <Loader />
+            ) : (
+              user && (
                 <>
                   {' by '}
                   <a href={`mailto:${user.email}`}>{user.name}</a>
                 </>
-              )}
-            </p>
-          </div>
+              )
+            )}
+          </p>
         </div>
-      )}
+      </div>
     </div>
   );
 };
